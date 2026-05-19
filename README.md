@@ -26,42 +26,6 @@ A Task Management System built with **C# .NET 8 MVC** and **MS SQL Server**, str
 
 ---
 
-## Getting Started
-
-### 1. Clone the repo
-
-```bash
-git clone https://github.com/YOUR_USERNAME/TaskManagement.git
-cd TaskManagement
-```
-
-### 2. Set up the connection string
-
-Edit `TaskManagement.Web/appsettings.json`:
-
-```json
-"ConnectionStrings": {
-  "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=TaskManagementDb;Trusted_Connection=True;"
-}
-```
-
-### 3. Run migrations
-
-```bash
-dotnet ef migrations add InitialCreate --project TaskManagement.Infrastructure --startup-project TaskManagement.Web
-dotnet ef database update --project TaskManagement.Infrastructure --startup-project TaskManagement.Web
-```
-
-### 4. Run the app
-
-```bash
-dotnet run --project TaskManagement.Web
-```
-
-Then open `https://localhost:5001` in your browser.
-
----
-
 ## Project Structure
 
 TaskManagement.Domain          → Entities, Interfaces, Enums
