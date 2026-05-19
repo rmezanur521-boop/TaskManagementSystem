@@ -1,0 +1,122 @@
+﻿@model TaskManagement.Web.ViewModels.TaskIndexViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--info-soft);color:var(--info)">
+            <i class="fas fa-layer-group"></i>
+        </div>
+        <div class="stat-value" style="color:var(--info)">@Model.Dashboard.TotalTasks</div>
+        <div class="stat-label">Total Tasks</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--warning-soft);color:var(--warning)">
+            <i class="fas fa-spinner"></i>
+        </div>
+        <div class="stat-value" style="color:var(--warning)">@Model.Dashboard.InProgressTasks</div>
+        <div class="stat-label">In Progress</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--success-soft);color:var(--success)">
+            <i class="fas fa-circle-check"></i>
+        </div>
+        <div class="stat-value" style="color:var(--success)">@Model.Dashboard.CompletedTasks</div>
+        <div class="stat-label">Completed</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--danger-soft);color:var(--danger)">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-value" style="color:var(--danger)">@Model.Dashboard.OverdueTasks</div>
+        <div class="stat-label">Overdue</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:var(--accent-soft);color:var(--accent)">
+            <i class="fas fa-inbox"></i>
+        </div>
+        <div class="stat-value" style="color:var(--accent)">@Model.Dashboard.TodoTasks</div>
+        <div class="stat-label">To Do</div>
+    </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 280px;gap:20px">
+    <div class="card">
+        <div class="card-body">
+            <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;font-size:1rem">
+                Recent Tasks
+            </h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Due</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var task in Model.Dashboard.RecentTasks)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="task-title @(task.IsCompleted ? "completed" : "")">
+                                        @task.Title
+                                    </span>
+                                    @if (task.CategoryName != null)
+                                    {
+                                        <br />
+                                        <small style="color:var(--text-muted)">
+                                            <span class="cat-dot" style="background:@task.CategoryColor"></span>
+                                            @task.CategoryName
+                                        </small>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge badge-@task.Priority.ToLower()">@task.Priority</span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-@task.Status.ToLower().Replace(" ", "")">@task.Status</span>
+                                </td>
+                                <td style="color:@(task.IsOverdue ? "var(--danger)" : "var(--text-muted)");font-size:0.82rem">
+                                    @(task.DueDate.HasValue? task.DueDate.Value.ToString("MMM dd") : "—")
+                                    @if (task.IsOverdue)
+                                    {
+                                        <i class="fas fa-triangle-exclamation"></i>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top:16px">
+                <a asp-controller="Task" asp-action="Index" class="btn btn-outline btn-sm">
+                    View All Tasks <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="align-self:start">
+        <div class="card-body">
+            <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;font-size:1rem">
+                Categories
+            </h3>
+            @foreach (var cat in Model.Dashboard.Categories)
+            {
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <span style="width:10px;height:10px;border-radius:50%;background:@cat.ColorHex;display:inline-block"></span>
+                        <span style="font-size:0.88rem;font-weight:500">@cat.Name</span>
+                    </div>
+                    <span style="font-size:0.78rem;color:var(--text-muted);background:var(--surface2);padding:2px 8px;border-radius:10px">
+                        @cat.TaskCount
+                    </span>
+                </div>
+            }
+        </div>
+    </div>
+</div>

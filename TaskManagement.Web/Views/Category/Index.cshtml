@@ -1,0 +1,84 @@
+﻿@model IEnumerable<TaskManagement.Application.DTOs.CategoryDto>
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div style="display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start">
+    <div class="card">
+        <div class="card-body">
+            <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;font-size:1rem">
+                All Categories
+            </h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Tasks</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cat in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="cat-dot" style="background:@cat.ColorHex"></span>
+                                    <strong>@cat.Name</strong>
+                                </td>
+                                <td style="color:var(--text-muted);font-size:0.85rem">
+                                    @(cat.Description ?? "—")
+                                </td>
+                                <td>
+                                    <span style="background:var(--surface2);padding:2px 10px;
+                                                     border-radius:10px;font-size:0.78rem">
+                                        @cat.TaskCount tasks
+                                    </span>
+                                </td>
+                                <td>
+                                    <form asp-action="Delete" asp-route-id="@cat.Id" method="post"
+                                          onsubmit="return confirm('Delete category?')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;font-size:1rem">
+                <i class="fas fa-plus" style="color:var(--accent);margin-right:6px"></i>New Category
+            </h3>
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <label class="form-label">Name *</label>
+                    <input name="Name" class="form-control" placeholder="e.g. Work, Personal..." required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <input name="Description" class="form-control" placeholder="Optional" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Color</label>
+                    <input name="ColorHex" type="color" value="#6366f1"
+                           style="height:42px;width:100%;border-radius:9px;
+                                  border:1px solid var(--border);background:var(--surface2);
+                                  cursor:pointer;padding:2px 6px" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%">
+                    <i class="fas fa-plus"></i> Create Category
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

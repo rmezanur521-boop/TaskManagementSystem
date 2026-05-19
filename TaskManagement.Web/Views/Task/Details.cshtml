@@ -1,0 +1,110 @@
+﻿@model TaskManagement.Application.DTOs.TaskDto
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<div style="max-width:640px;margin:0 auto">
+    <div class="card">
+        <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px">
+                <div>
+                    <h2 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.3rem;
+                               @(Model.IsCompleted ? "text-decoration:line-through;opacity:0.5" : "")">
+                        @Model.Title
+                    </h2>
+                    <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
+                        <span class="badge badge-@Model.Status.ToLower().Replace(" ", "")">@Model.Status</span>
+                        <span class="badge badge-@Model.Priority.ToLower()">@Model.Priority</span>
+                        @if (Model.IsOverdue)
+                        {
+                            <span class="badge badge-overdue">
+                                <i class="fas fa-triangle-exclamation"></i> Overdue
+                            </span>
+                        }
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline btn-sm">
+                        <i class="fas fa-pencil"></i> Edit
+                    </a>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <div style="background:var(--surface2);padding:14px 16px;border-radius:10px;
+                                font-size:0.9rem;line-height:1.7;margin-bottom:20px">
+                    @Model.Description
+                </div>
+            }
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div style="padding:14px;background:var(--surface2);border-radius:10px">
+                    <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;
+                                color:var(--text-muted);margin-bottom:4px">
+                        Category
+                    </div>
+                    <div style="font-weight:500">
+                        @if (Model.CategoryName != null)
+                        {
+                            <span class="cat-dot" style="background:@Model.CategoryColor"></span>
+                            @Model.CategoryName
+                        }
+                        else
+                        {
+
+                            <span style="color:var(--text-muted)">None</span>
+                        }
+                    </div>
+                </div>
+                <div style="padding:14px;background:var(--surface2);border-radius:10px">
+                    <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;
+                                color:var(--text-muted);margin-bottom:4px">
+                        Due Date
+                    </div>
+                    <div style="font-weight:500;color:@(Model.IsOverdue ? "var(--danger)" : "inherit")">
+                        @(Model.DueDate.HasValue? Model.DueDate.Value.ToString("MMMM dd, yyyy") : "No due date")
+                    </div>
+                </div>
+                <div style="padding:14px;background:var(--surface2);border-radius:10px">
+                    <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;
+                                color:var(--text-muted);margin-bottom:4px">
+                        Created
+                    </div>
+                    <div style="font-weight:500">@Model.CreatedAt.ToString("MMM dd, yyyy")</div>
+                </div>
+                <div style="padding:14px;background:var(--surface2);border-radius:10px">
+                    <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;
+                                color:var(--text-muted);margin-bottom:4px">
+                        Last Updated
+                    </div>
+                    <div style="font-weight:500">
+                        @(Model.UpdatedAt.HasValue? Model.UpdatedAt.Value.ToString("MMM dd, yyyy") : "—")
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:24px;justify-content:flex-end">
+                <a asp-action="Index" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+                @if (!Model.IsCompleted)
+                {
+                    <form asp-action="Complete" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check"></i> Mark Complete
+                        </button>
+                    </form>
+                }
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                      onsubmit="return confirm('Delete this task?')">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
